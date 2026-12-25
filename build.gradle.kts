@@ -84,6 +84,8 @@ tasks {
 
   test {
     useJUnitPlatform()
+    dependsOn(jar)
+    systemProperty("onetime.jar", jar.get().archiveFile.get().asFile.absolutePath)
   }
 
   publishing {
